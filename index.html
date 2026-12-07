@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7654e8">
+  <title>SHOPNOVA — Discover something new</title>
+  <style>
+    :root{--purple:#7654e8;--deep:#4c31b5;--ink:#211b35;--muted:#777187;--line:#eeeaf7;--bg:#faf9fd;--white:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topline{background:#211b35;color:#eee9ff;text-align:center;padding:9px 16px;font-size:12px;letter-spacing:.04em}
+    header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+    .nav{height:76px;display:flex;align-items:center;gap:28px}.brand{font-weight:950;font-size:25px;letter-spacing:-1.5px;color:var(--ink);text-decoration:none;white-space:nowrap}.brand span{color:var(--purple)}
+    .search{flex:1;max-width:540px;position:relative}.search input{width:100%;border:1px solid var(--line);background:#f8f7fb;border-radius:14px;padding:13px 16px 13px 43px;outline:none;color:var(--ink);transition:.2s}.search input:focus{border-color:#b9a9f7;box-shadow:0 0 0 4px #7654e81a;background:#fff}.search .glass{position:absolute;left:15px;top:11px;font-size:17px;color:#8b849e}
+    .navlinks{display:flex;gap:22px;margin-left:auto}.navlinks a{color:#625c70;text-decoration:none;font-size:13px;font-weight:700}.navlinks a:hover{color:var(--purple)}
+    .hero{margin:30px auto 26px;border-radius:28px;overflow:hidden;position:relative;background:linear-gradient(115deg,#211b35 0%,#49328f 48%,#9b7cf5 100%);color:#fff;min-height:320px;display:flex;align-items:center;padding:48px 7%}
+    .hero:after{content:"✦";position:absolute;right:12%;top:20px;font-size:180px;color:#ffffff18;transform:rotate(12deg)}.hero:before{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff30;border-radius:50%;right:8%;bottom:-190px;box-shadow:0 0 0 30px #ffffff0b,0 0 0 60px #ffffff08}
+    .hero-copy{max-width:550px;position:relative;z-index:1}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:850;color:#d8ccff}.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.02;letter-spacing:-2.8px;margin:13px 0}.hero p{color:#e8e1ff;line-height:1.65;max-width:430px;margin:0 0 24px;font-size:15px}.cta{border:0;background:#fff;color:#4e35b2;border-radius:12px;padding:13px 19px;font-weight:850;box-shadow:0 8px 24px #1b123b30}.cta:hover{transform:translateY(-2px)}
+    .hero-sticker{position:absolute;right:16%;top:50%;transform:translateY(-50%) rotate(9deg);width:190px;height:190px;border-radius:38px;background:linear-gradient(145deg,#f7d8ff,#c8b7ff);display:grid;place-items:center;font-size:88px;box-shadow:0 25px 60px #1b123b50}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:36px 0 18px}.section-head h2{margin:0;font-size:25px;letter-spacing:-.8px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+    .categories{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 20px}.chip{border:1px solid var(--line);background:#fff;color:#6c657b;padding:9px 15px;border-radius:999px;font-size:12px;font-weight:750}.chip.active,.chip:hover{background:var(--purple);border-color:var(--purple);color:#fff}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.product{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s;min-width:0}.product:hover{transform:translateY(-4px);box-shadow:0 14px 35px #38236e12}
+    .art{height:172px;display:grid;place-items:center;position:relative;overflow:hidden}.art:before,.art:after{content:"";position:absolute;border-radius:50%;background:#ffffff55}.art:before{width:150px;height:150px;right:-38px;top:-60px}.art:after{width:90px;height:90px;left:-30px;bottom:-42px}.art span{font-size:68px;filter:drop-shadow(0 10px 10px #30234b22);position:relative;z-index:1}.art.tech{background:linear-gradient(135deg,#d9e7ff,#b6a6fa)}.art.style{background:linear-gradient(135deg,#ffe2ed,#ffc2d9)}.art.home{background:linear-gradient(135deg,#d9f5e9,#a7dfd1)}.art.daily{background:linear-gradient(135deg,#ffedcf,#ffd18f)}
+    .tag{position:absolute;left:12px;top:12px;background:#fff;color:#6550ba;border-radius:7px;padding:5px 8px;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;z-index:2}.product-info{padding:14px}.category-label{font-size:10px;color:#8c849b;text-transform:uppercase;letter-spacing:.1em;font-weight:800}.product h3{font-size:14px;margin:6px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.product-bottom{display:flex;align-items:center;justify-content:space-between}.price{font-weight:900;font-size:16px}.save{border:1px solid var(--line);background:#fff;border-radius:9px;width:32px;height:32px;color:#8a819b;font-size:17px}.save.saved{color:#e64e8a;background:#fff1f6;border-color:#ffd2e3}
+    .note{margin:17px 0 0;color:#8b8499;font-size:11px;line-height:1.5}.empty{grid-column:1/-1;text-align:center;background:#fff;border:1px dashed #d8d0eb;padding:45px;border-radius:16px;color:var(--muted)}
+    .bottom-banner{margin:48px 0 35px;background:#f0ecff;border:1px solid #e7e0ff;border-radius:20px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px}.bottom-banner h3{margin:0 0 5px;font-size:18px}.bottom-banner p{margin:0;color:#746c88;font-size:13px}.bottom-banner span{font-size:34px}
+    footer{border-top:1px solid var(--line);padding:24px 0 34px;color:#8b8499;font-size:11px}.footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.navlinks{display:none}.hero-sticker{right:7%;width:140px;height:140px;font-size:65px}.hero-copy{max-width:60%}}
+    @media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}.nav{height:66px;gap:14px}.brand{font-size:22px}.search input{padding:11px 10px 11px 35px;font-size:12px}.search .glass{left:11px;top:9px}.hero{min-height:350px;padding:30px 24px;align-items:flex-start}.hero-copy{max-width:100%}.hero h1{font-size:42px}.hero-sticker{width:85px;height:85px;font-size:42px;right:22px;bottom:18px;top:auto;transform:rotate(9deg)}.hero p{max-width:290px}.grid{gap:11px}.art{height:135px}.art span{font-size:54px}.product-info{padding:11px}.product h3{font-size:12px}.bottom-banner{padding:19px}.bottom-banner span{display:none}}
+  </style>
+</head>
+<body>
+  <div class="topline">A little inspiration for your next favorite find ✦</div>
+  <header><div class="wrap nav">
+    <a class="brand" href="#">SHOP<span>NOVA</span></a>
+    <div class="search"><span class="glass">⌕</span><input id="search" type="search" placeholder="Search products..." aria-label="Search products"></div>
+    <nav class="navlinks"><a href="#discover">Discover</a><a href="#categories">Categories</a><a href="#about">About</a></nav>
+  </div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow">Your next great find starts here</div><h1>Discover something new.</h1><p>Cool tech, everyday essentials, room upgrades, and little things worth discovering — all in one place.</p><button class="cta" onclick="document.getElementById('discover').scrollIntoView({behavior:'smooth'})">Explore the finds ↗</button></div>
+      <div class="hero-sticker" aria-hidden="true">🛍️</div>
+    </section>
+    <section id="discover">
+      <div class="section-head"><div><h2>Fresh finds</h2><p>A few ideas to get your browsing started.</p></div></div>
+      <div class="categories" id="categories">
+        <button class="chip active" data-category="All">Everything</button><button class="chip" data-category="Tech">Tech</button><button class="chip" data-category="Style">Style</button><button class="chip" data-category="Home">Home</button><button class="chip" data-category="Everyday">Everyday</button>
+      </div>
+      <div class="grid" id="products" aria-live="polite"></div>
+      <p class="note">SHOPNOVA is currently a demo storefront. Product names, images, and prices are sample content, not live offers. No checkout or purchases are available yet.</p>
+    </section>
+    <section class="bottom-banner" id="about"><div><h3>Good finds. Fresh ideas. Zero endless scrolling.</h3><p>SHOPNOVA — a new way to discover things you might love.</p></div><span aria-hidden="true">✦</span></section>
+  </main>
+  <footer><div class="wrap footer-row"><span>© 2026 SHOPNOVA. Discover something new.</span><span>Independent demo project · Not affiliated with Amazon or any retailer.</span></div></footer>
+  <script>
+    const items = [
+      {name:"Pocket Bluetooth Speaker",category:"Tech",price:"$29.00",emoji:"🔊",style:"tech",tag:"Popular"},
+      {name:"Wireless Charging Stand",category:"Tech",price:"$24.00",emoji:"🔋",style:"tech",tag:"Desk setup"},
+      {name:"Everyday Crossbody Bag",category:"Style",price:"$34.00",emoji:"👜",style:"style",tag:"New find"},
+      {name:"Cozy Room LED Lights",category:"Home",price:"$18.00",emoji:"💡",style:"home",tag:"Room upgrade"},
+      {name:"Insulated Travel Tumbler",category:"Everyday",price:"$21.00",emoji:"🥤",style:"daily",tag:"Daily pick"},
+      {name:"Retro Gaming Controller",category:"Tech",price:"$39.00",emoji:"🎮",style:"tech",tag:"For fun"},
+      {name:"Minimal Desk Organizer",category:"Home",price:"$16.00",emoji:"🗂️",style:"home",tag:"Stay tidy"},
+      {name:"Classic Everyday Sneakers",category:"Style",price:"$55.00",emoji:"👟",style:"style",tag:"Style pick"}
+    ];
+    let activeCategory="All"; const saved=new Set();
+    const grid=document.getElementById("products"), search=document.getElementById("search");
+    function render(){
+      const term=search.value.trim().toLowerCase();
+      const shown=items.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&p.name.toLowerCase().includes(term));
+      grid.innerHTML=shown.length?shown.map(p=>{const i=items.indexOf(p);return `<article class="product"><div class="art ${p.style}"><span>${p.emoji}</span><b class="tag">${p.tag}</b></div><div class="product-info"><div class="category-label">${p.category}</div><h3 title="${p.name}">${p.name}</h3><div class="product-bottom"><span class="price">${p.price}</span><button class="save ${saved.has(i)?"saved":""}" data-save="${i}" aria-label="Save ${p.name}" title="Save item">${saved.has(i)?"♥":"♡"}</button></div></div></article>`}).join(""):'<div class="empty">No finds match that search. Try another word or category.</div>';
+    }
+    document.querySelectorAll(".chip").forEach(btn=>btn.addEventListener("click",()=>{activeCategory=btn.dataset.category;document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("active",b===btn));render()}));
+    search.addEventListener("input",render);
+    grid.addEventListener("click",e=>{const btn=e.target.closest("[data-save]");if(!btn)return;const i=Number(btn.dataset.save);saved.has(i)?saved.delete(i):saved.add(i);render()});
+    render();
+  </script>
+</body>
+</html>
